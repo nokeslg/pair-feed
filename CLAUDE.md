@@ -14,13 +14,13 @@ A phone-bookmarkable, single-file web app (`index.html`, vanilla HTML/CSS/JS, no
 - Larger cards on mobile (vertical).
 
 ## Current state
+- **Deployed and live: https://nokeslg.github.io/pair-feed/** (public repo `nokeslg/pair-feed`, `index.html` on `main`, Pages from main root, HTTPS enforced).
 - `index.html` (~49KB) is the finished v3 and passed headless QA (Playwright + Chrome with stub images).
-- Not yet verified: real hotlinked images rendering on his phone. Earlier "Image did not load" errors were caused by Claude's file-preview sandbox blocking remote images, NOT by the app. Hosted over normal https it should work.
-- NOT yet deployed. Plan: public repo `pair-feed` under nokeslg, `index.html` on `main`, GitHub Pages from main root. Expected URL: https://nokeslg.github.io/pair-feed/
+- Verified live on 2026-11-26 at 375x812 in a real browser: all 17 hotlinked `assets.fontsinuse.com` images return `image/jpeg` (they 302 to `/use-media/...`, which `<img>` follows automatically), the StockmasterCo cardshot fallback returns `image/jpeg` too, swipe and grid modes render every entry, tap-to-flip shows fonts + palette, and the console is clean. Zero broken images.
+- Still untested on his actual iPhone: safe-area insets and home-screen (standalone) mode.
 
-## First task in Claude Code
-1. Create the public repo `pair-feed` with `gh`, push `index.html` (main), enable Pages (main, `/`).
-2. Give him the live URL; he'll test on his phone. If images fail, the "Image did not load" card shows diagnostics (URL tried + link), so ask him for that text.
+## Deploying changes
+Edit `index.html`, commit, `git push`. Pages rebuilds in under a minute.
 
 ## Architecture
 - State in localStorage, key `pairfeed.real.v1`: marks, boards, best, right, total, mode, daily.
