@@ -53,6 +53,14 @@ svg{display:block}
 .chip.ic svg{width:18px;height:18px}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .sep{flex:none;width:1px;height:20px;background:var(--line);margin:0 2px}
+.chips.av{padding-top:0;padding-bottom:10px;gap:6px}
+.clab{flex:none;font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding-right:2px}
+.chip.av{height:30px;padding:0 10px;font-size:11px;gap:6px}
+.chip.av i{width:7px;height:7px;border-radius:50%;flex:none}
+.chip.av[aria-pressed="true"] i{box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.avp{grid-column:2;justify-self:start;display:inline-flex;align-items:center;gap:6px;margin-top:7px;font:500 10px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:#c3c8c3;border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:4px 8px}
+.avp i{width:7px;height:7px;border-radius:50%;flex:none}
+.face2 .avp{grid-column:auto;color:var(--mute);border-color:var(--line);margin-top:6px}
 
 /* swipe cards */
 .slide{height:100%;height:var(--sh,100%);scroll-snap-align:start;scroll-snap-stop:always;padding:4px 12px 12px}
@@ -217,6 +225,33 @@ svg{display:block}
 <script>
 var AS='https://assets.fontsinuse.com/static/use-media-items/';
 function card(path,id,slug){return 'https://cards.fontsinuse.com/cardshot?s=twitter&t=use&url=https://fontsinuse.com/uses/'+path}
+/* Where each typeface can actually be got. Verified Nov 2026 against the live
+   Google Fonts catalogue and fonts.adobe.com; foundry names from Fonts In Use.
+   bucket: google | adobe | free | retail | custom   label: shown on the card back */
+var AV={
+ 'Cinzel':['google','Google Fonts'],'Cormorant Garamond':['google','Google Fonts'],'Krona One':['google','Google Fonts'],
+ 'Futura':['adobe','Adobe Fonts \u2014 Futura PT'],'Gill Sans':['adobe','Adobe Fonts \u2014 Gill Sans Nova'],
+ 'ITC American Typewriter':['adobe','Adobe Fonts'],'Bookman':['adobe','Adobe Fonts \u2014 ITC Bookman'],
+ 'Clearface Gothic':['adobe','Adobe Fonts'],'Stymie':['adobe','Adobe Fonts'],'Helvetica':['adobe','Adobe Fonts'],
+ 'VCR OSD Mono':['free','Free download'],'Vorvolaka':['free','Iconian \u2014 free for personal use'],
+ 'Vallon':['custom','Custom \u2014 Antonin Bertrand'],'Schmalfette Grotesk':['custom','Historic / lettering'],
+ 'Halbstarke Pica':['custom','Historic \u2014 Haettenschweiler, 1960'],
+ 'ABC Diatype':['retail','Dinamo'],'ABC Favorit':['retail','Dinamo'],'ABC Gaisyr Mono':['retail','Dinamo'],
+ 'NEXT Book':['retail','Optimo'],'TT Autonomous Mono':['retail','TypeType'],'Gotham':['retail','Hoefler & Co.'],
+ 'Parking':['retail','Atipo'],'Autarchist':['retail','Zetafonts'],'Altesse':['retail','Typofonderie'],
+ 'Graf Rounded':['retail','Typeverything'],'Evenfall':['retail','My Creative Land'],
+ 'KTF Rublena':['retail','Kyiv Type Foundry'],'KTF Tiemann':['retail','Kyiv Type Foundry'],'KTF Labyrinth':['retail','Kyiv Type Foundry'],
+ 'Teletext':['retail','Maxitype'],'MX Claw':['retail','Maxitype'],'Milling':['retail','205TF'],'Pinokio':['retail','205TF'],
+ 'Store Norske Leif':['retail','Skriftkompani'],'Akzidenz-Grotesk':['retail','Berthold'],
+ 'Frutiger':['retail','Linotype / Monotype'],'Filmotype Omaha':['retail','Filmotype'],
+ 'OS Monogaga':['retail','Retail'],'Cavanagh Appalachia':['retail','Retail'],'Bootzy Condensed TM':['retail','Retail'],
+ 'Rotunda Veneta':['retail','Retail'],'Gothicus':['retail','Retail'],'Ukol':['retail','Retail'],'Selecta':['retail','Retail']
+};
+var AVMETA={google:['Google Fonts','#4CC37A'],adobe:['Adobe Fonts','#5B9DF9'],free:['Free','#39C2C9'],retail:['Retail','#E0A93B'],custom:['Custom','#9A9F99']};
+var AVFILTERS=['any','google','adobe','free','retail','custom'];
+function avOf(n){return (AV[n]&&AV[n][0])||'retail'}
+function avLabel(n){return (AV[n]&&AV[n][1])||'Retail'}
+
 var E=[
 {id:81396,slug:'ta-nase-pisnicka-ceska-movie-poster',title:'Ta naše písnička česká movie poster',by:'Jaroslav Fišer',yr:'1967',
  img:AS+'311/310119/upto-700xauto/6af0e696/Jaroslav-Fiser-Good-Old-Czech-Tunes-1967.jpeg',k:'afaa5b4389abb467c7ad275c214a013f&v=89542707',
@@ -277,6 +312,7 @@ E.forEach(function(e){
   e.url='https://fontsinuse.com/uses/'+e.id+'/'+e.slug;
   e.cardimg='https://cards.fontsinuse.com/cardshot?s=twitter&t=use&url='+e.url+'&k='+e.k;
   e.key=String(e.id);
+  e.av=e.faces.map(function(f){return avOf(f[0])});
 });
 var PAL={"74579": ["#030302", "#f7f7e6", "#b6b4a9", "#343330", "#71716c"], "78603": ["#1b6b88", "#d3ccbe", "#d9a383", "#8c8e7f", "#3a3334"], "80215": ["#ced3ec", "#424762", "#949ed1", "#bd2b2f", "#6f77a5"], "80975": ["#dbe2eb", "#040b11", "#ceafb1", "#504147", "#93807e"], "81059": ["#dcdad3", "#afada9", "#8a827d", "#5e534f", "#dec063"], "81175": ["#774b28", "#817a62", "#23211e", "#374c63", "#b6c4b4"], "81215": ["#cd1d24", "#250506", "#811216"], "81230": ["#d6ddde", "#111716", "#8d9299", "#adb6c3", "#2e37c8"], "81232": ["#f9f8f7", "#d3c4b1", "#307f9a", "#808c8a", "#bfa55f"], "81235": ["#dee0db", "#86adc6", "#4a3f2b", "#915f26", "#b69069"], "81269": ["#d8d4d6", "#e979af", "#f91f8c", "#f52627", "#251819"], "81396": ["#ebd7bc", "#ee5526", "#edeff0", "#47362c", "#df9d78"], "81537": ["#fcb217", "#18110e", "#fdbc47", "#d6821a", "#9c5315"], "81540": ["#e5cfbb", "#3e2f25", "#4481a8", "#7e5c51", "#da9072"], "81574": ["#181e1d", "#384245", "#b9cfe2", "#5a6873", "#889fb2"], "81614": ["#05091a", "#333c81", "#a82c73", "#3a2741", "#9daa37"], "81688": ["#e4f4fc", "#b5d8e4", "#6dc3f4", "#182c66", "#1b41a8"], "80824": ["#ffffff", "#c4c4f8", "#9494c8", "#55548a"]};
 E.forEach(function(e){e.pal=PAL[e.id]||[]});
@@ -297,7 +333,7 @@ function bgOf(e){return (e.pal&&e.pal[0])||'#d9d7d2'}
 
 /* ---------- storage ---------- */
 var STORE_KEY='pairfeed.real.v1';
-var S={marks:[],boards:[],best:0,right:0,total:0,mode:'swipe',daily:{last:'',streak:0,score:0}};
+var S={marks:[],boards:[],best:0,right:0,total:0,mode:'swipe',seen:[],daily:{last:'',streak:0,score:0}};
 try{var raw=localStorage.getItem(STORE_KEY);if(raw){var o=JSON.parse(raw);for(var k in o){S[k]=o[k]}}}catch(e){}
 function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(S))}catch(e){}}
 
@@ -310,15 +346,28 @@ var IC={
  flip:ic('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/>'),
  close:ic('<path d="M6 6l12 12M18 6L6 18"/>'),
  swipe:ic('<rect x="6" y="3" width="12" height="18" rx="3"/>'),
- grid:ic('<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>')
+ grid:ic('<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>'),
+ shuffle:ic('<path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>')
 };
 
 /* ---------- state ---------- */
 var view=(location.hash||'#feed').replace('#','');
 if(['feed','saved','play'].indexOf(view)<0)view='feed';
-var feedFilter='all',savedSeg='marks',G=null,SH=null,delArm=null;
+var feedFilter='all',avFilter='any',savedSeg='marks',G=null,SH=null,delArm=null;
+var SEED=(Date.now()^(Math.random()*1e9))>>>0;  /* reshuffles every time the app is opened */
 var sc=function(){return document.getElementById('scroller')};
 function toTop(){sc().scrollTop=0}
+var seenObs=null;
+function watchSeen(){
+  if(seenObs){seenObs.disconnect();seenObs=null}
+  if(S.mode!=='swipe'||view!=='feed'||!('IntersectionObserver' in window))return;
+  seenObs=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting){var c=en.target.querySelector('.card');if(c)markSeen(c.getAttribute('data-key'))}
+    });
+  },{root:sc(),threshold:0.6});
+  Array.prototype.forEach.call(document.querySelectorAll('#scroller .slide'),function(sl){seenObs.observe(sl)});
+}
 function fit(){var s=sc();s.style.setProperty('--sh',s.clientHeight+'px')}
 
 /* ---------- pieces ---------- */
@@ -362,12 +411,13 @@ function swHtml(e){
   return '<div class="sw">'+e.pal.map(function(h){return '<button data-act="swatch" data-hex="'+h+'" style="background:'+h+';color:'+fgOn(h)+'" aria-label="Copy '+h+'">'+h.slice(1).toUpperCase()+'</button>'}).join('')+'</div>';
 }
 function tagsHtml(e){return '<div class="tags">'+e.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join('')+'</div>'}
-function facesHtml(e){return '<div class="faces">'+e.faces.map(function(f){return '<div class="face2"><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>'}).join('')+'</div>'}
+function avPill(name){var b=avOf(name),m=AVMETA[b];return '<span class="avp av-'+b+'"><i style="background:'+m[1]+'"></i>'+esc(avLabel(name))+'</span>'}
+function facesHtml(e){return '<div class="faces">'+e.faces.map(function(f){return '<div class="face2"><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span>'+avPill(f[0])+'</div>'}).join('')+'</div>'}
 
 /* ---------- the card ---------- */
 function slideHtml(e,badge,idx){
   var bg=bgOf(e),fg=fgOn(bg);
-  var faces=e.faces.map(function(f,i){return '<div class="bf"><div class="n">'+String(i+1).padStart(2,'0')+'</div><div class="nm">'+esc(f[0])+'</div><div class="rl">'+esc(f[1])+'</div></div>'}).join('');
+  var faces=e.faces.map(function(f,i){return '<div class="bf"><div class="n">'+String(i+1).padStart(2,'0')+'</div><div class="nm">'+esc(f[0])+'</div><div class="rl">'+esc(f[1])+'</div>'+avPill(f[0])+'</div>'}).join('');
   var sw=(e.pal||[]).map(function(h){return '<button data-act="swatch" data-hex="'+h+'" style="background:'+h+';color:'+fgOn(h)+'" aria-label="Copy '+h+'">'+h.slice(1).toUpperCase()+'</button>'}).join('');
   return '<section class="slide"><div class="card" data-key="'+e.key+'"><div class="inner">'+
    '<div class="face front" data-act="flip" role="button" tabindex="0" aria-label="Flip card to see fonts and colors" style="background:'+bg+';--fg:'+fg+';--rb:'+(fg==='#fff'?'rgba(255,255,255,.22)':'rgba(0,0,0,.1)')+'">'+
@@ -397,15 +447,41 @@ function gridHtml(list){return '<div class="grid">'+list.map(function(e,i){retur
 /* ---------- views ---------- */
 function feedList(){
   var daily=E[dayNum()%E.length];
-  var list=E.filter(function(e){return feedFilter==='all'||e.fmt.indexOf(feedFilter)>=0});
-  if(feedFilter==='all')list=[daily].concat(list.filter(function(e){return e!==daily}));
-  return {list:list,daily:feedFilter==='all'?daily:null};
+  var list=E.filter(function(e){
+    if(feedFilter!=='all'&&e.fmt.indexOf(feedFilter)<0)return false;
+    if(avFilter!=='any'&&e.av.indexOf(avFilter)<0)return false;
+    return true;
+  });
+  /* Order so the feed is never the same twice: unseen first, then the ones
+     already looked at, each block shuffled against a per-open seed. */
+  var rnd=mulberry(SEED), seen=S.seen||[];
+  var fresh=shuffle(list.filter(function(e){return seen.indexOf(e.key)<0}),rnd);
+  var old_=shuffle(list.filter(function(e){return seen.indexOf(e.key)>=0}),rnd);
+  list=fresh.concat(old_);
+  var showDaily=feedFilter==='all'&&avFilter==='any'&&list.indexOf(daily)>=0;
+  if(showDaily)list=[daily].concat(list.filter(function(e){return e!==daily}));
+  return {list:list,daily:showDaily?daily:null};
 }
+function markSeen(k){
+  if(!k)return;
+  S.seen=S.seen||[];
+  if(S.seen.indexOf(k)<0){S.seen.push(k);
+    /* once everything has been seen, clear it so the feed starts fresh again */
+    if(S.seen.length>=E.length)S.seen=[];
+    save();}
+}
+function reshuffle(){SEED=(Date.now()^(Math.random()*1e9))>>>0;render();toTop();toast('Reshuffled');}
 function topbarFeed(){
   return '<div class="chips" role="group" aria-label="View and filter">'+
    '<button class="chip ic" data-act="mode" data-m="swipe" aria-pressed="'+(S.mode==='swipe')+'" aria-label="Swipe view">'+IC.swipe+'</button>'+
-   '<button class="chip ic" data-act="mode" data-m="grid" aria-pressed="'+(S.mode==='grid')+'" aria-label="Grid view">'+IC.grid+'</button><span class="sep"></span>'+
-   FILTERS.map(function(t){return '<button class="chip" data-act="filter" data-f="'+esc(t)+'" aria-pressed="'+(feedFilter===t)+'">'+esc(t)+'</button>'}).join('')+'</div>';
+   '<button class="chip ic" data-act="mode" data-m="grid" aria-pressed="'+(S.mode==='grid')+'" aria-label="Grid view">'+IC.grid+'</button>'+
+   '<button class="chip ic" data-act="reshuffle" aria-label="Reshuffle the feed">'+IC.shuffle+'</button><span class="sep"></span>'+
+   FILTERS.map(function(t){return '<button class="chip" data-act="filter" data-f="'+esc(t)+'" aria-pressed="'+(feedFilter===t)+'">'+esc(t)+'</button>'}).join('')+'</div>'+
+   '<div class="chips av" role="group" aria-label="Filter by where the fonts come from">'+
+   '<span class="clab">Can I use it</span>'+
+   AVFILTERS.map(function(t){
+     var m=AVMETA[t], dot=m?'<i style="background:'+m[1]+'"></i>':'';
+     return '<button class="chip av" data-act="avfilter" data-f="'+esc(t)+'" aria-pressed="'+(avFilter===t)+'">'+dot+(m?esc(m[0]):'Any')+'</button>'}).join('')+'</div>';
 }
 function header(){
   var d=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
@@ -520,7 +596,7 @@ function render(){
   if(view==='feed'){
     tb.hidden=false;tb.innerHTML=topbarFeed();
     var f=feedList();
-    if(!f.list.length)html='<div class="pad"><div class="empty">No designs with that format yet.</div></div>';
+    if(!f.list.length)html='<div class="pad"><div class="empty">Nothing matches that combination yet. Try widening the format or the \u201ccan I use it\u201d filter.</div></div>';
     else if(S.mode==='grid')html='<div class="pad">'+gridHtml(f.list)+'</div>';
     else{snap=true;html=f.list.map(function(e,i){return slideHtml(e,e===f.daily,i)}).join('')}
   }else{
@@ -528,7 +604,7 @@ function render(){
     html='<div class="pad">'+(view==='saved'?viewSaved():viewPlay())+'</div>';
   }
   s.innerHTML=html;s.classList.toggle('snap',snap);
-  fit();
+  fit();watchSeen();
   ['feed','saved','play'].forEach(function(t){var b=document.getElementById('t-'+t);if(t===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
 }
 function setView(v){view=v;try{if(location.hash!=='#'+v)location.hash=v}catch(e){}render();toTop()}
@@ -570,6 +646,8 @@ document.addEventListener('click',function(ev){
   else if(a==='flip'){var c=t.closest('.card');if(c){c.classList.toggle('flip');var b=c.querySelector('.scr');if(b)b.scrollTop=0}}
   else if(a==='mode'){S.mode=t.getAttribute('data-m');save();render();toTop()}
   else if(a==='filter'){feedFilter=t.getAttribute('data-f');render();toTop()}
+  else if(a==='avfilter'){avFilter=t.getAttribute('data-f');render();toTop()}
+  else if(a==='reshuffle')reshuffle();
   else if(a==='open')openViewer(k);
   else if(a==='closeviewer'){closeViewer();if(view==='saved'){var y=sc().scrollTop;render();sc().scrollTop=y}}
   else if(a==='mark'){

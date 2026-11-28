@@ -18,6 +18,8 @@ A phone-bookmarkable, single-file web app (`index.html`, vanilla HTML/CSS/JS, no
 - `index.html` (~49KB) is the finished v3 and passed headless QA (Playwright + Chrome with stub images).
 - Verified live on 2026-11-26 at 375x812 in a real browser: all 17 hotlinked `assets.fontsinuse.com` images return `image/jpeg` (they 302 to `/use-media/...`, which `<img>` follows automatically), the StockmasterCo cardshot fallback returns `image/jpeg` too, swipe and grid modes render every entry, tap-to-flip shows fonts + palette, and the console is clean. Zero broken images.
 - Still untested on his actual iPhone: safe-area insets and home-screen (standalone) mode.
+- `icon-180.png` is the home-screen icon ("Aa" in Anton + IBM Plex on the accent red). The app is
+  otherwise still a single file; `.claude/launch.json` (gitignored) runs a local server for QA.
 
 ## Deploying changes
 Edit `index.html`, commit, `git push`. Pages rebuilds in under a minute.
@@ -32,6 +34,25 @@ Edit `index.html`, commit, `git push`. Pages rebuilds in under a minute.
 - Dark mode supported.
 - Functions to know: `slideHtml`, `tileHtml`, `gridHtml`, `viewSaved`, `render`, click delegation, game functions.
 
+## Font availability (`var AV`, defined just above `var E=`)
+Maps each typeface name to `[bucket, label]` where bucket is `google | adobe | free | retail | custom`.
+Verified Nov 2026 against the live Google Fonts catalogue (`fonts.google.com/metadata/fonts`) and
+by checking slugs on `fonts.adobe.com/fonts/<slug>` — not guessed. Current spread across the 44
+unique faces: **29 retail, 7 Adobe, 3 Google, 3 custom/historic, 2 free**. Only 3 of 18 entries have
+*every* face on Google Fonts or Adobe Fonts.
+- `avOf(name)` / `avLabel(name)` read it; unmapped names fall back to `retail`.
+- Each entry gets a derived `e.av` (array of buckets) used by the "Can I use it" filter.
+- `avPill(name)` renders the dot + label shown under each face on the card back and in the viewer.
+- **`AV` must stay above `var E=`** — the `E.forEach` that derives `e.av` runs at parse time.
+- Adding entries: add any new face to `AV`, or it silently shows as "Retail".
+
+## Feed ordering
+`feedList()` no longer returns a fixed array. Per open it shuffles against `SEED` (reseeded on
+every load and by the shuffle button), putting **unseen entries first**, then already-seen ones.
+`S.seen` is tracked in localStorage by an IntersectionObserver (`watchSeen`, 60% threshold) and
+clears itself once everything has been seen. The daily pick is only pinned to the top when both
+filters are at their defaults.
+
 ## Data (inside index.html, between `var AS=` and `var FILTERS=`)
 - 18 entries `E`: id, slug, title, by, yr, img, k, fmt, faces ([name, role]), tags. Derived: `url`, `cardimg`, `key`. `BY` maps key to entry.
 - `PAL`: id -> up to 5 hex colors extracted from the real images.
@@ -41,7 +62,10 @@ Edit `index.html`, commit, `git push`. Pages rebuilds in under a minute.
 - Palettes were extracted by loading the real images in a browser and running canvas quantization / k-means.
 
 ## Ideas / next steps he may want
-- More entries (needs fontsinuse.com access; the Claude cloud shell can't reach it, but your machine can).
+- **More entries — this is the main thing.** 18 is too few: he hit the end and it felt repetitive.
+  Shuffling masks it but does not fix it. fontsinuse.com IS reachable from his machine (verified).
+  When adding, bias hard toward Google Fonts / Adobe Fonts / free faces — he said the expensive
+  retail-only pairings are not inspiring because he can never use them.
 - Fetch real image + palette extraction as a script instead of hand-curated data.
 - Verify layout with real images on iPhone Safari; check safe-area insets and the home-screen (standalone) mode.
 - Tweaks to the game (explain WHY a pair works after each answer).
