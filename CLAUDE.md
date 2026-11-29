@@ -37,9 +37,9 @@ Edit `index.html`, commit, `git push`. Pages rebuilds in under a minute.
 ## Font availability (`var AV`, defined just above `var E=`)
 Maps each typeface name to `[bucket, label]` where bucket is `google | adobe | free | retail | custom`.
 Verified Nov 2026 against the live Google Fonts catalogue (`fonts.google.com/metadata/fonts`) and
-by checking slugs on `fonts.adobe.com/fonts/<slug>` — not guessed. Current spread across the 44
-unique faces: **29 retail, 7 Adobe, 3 Google, 3 custom/historic, 2 free**. Only 3 of 18 entries have
-*every* face on Google Fonts or Adobe Fonts.
+by checking slugs on `fonts.adobe.com/fonts/<slug>` — not guessed. Current spread across the 80
+unique faces: **43 retail, 26 Adobe, 4 free/system, 4 custom/historic, 3 Google**. **10 of 34**
+entries have *every* face on Google Fonts, Adobe Fonts or already on the machine.
 - `avOf(name)` / `avLabel(name)` read it; unmapped names fall back to `retail`.
 - Each entry gets a derived `e.av` (array of buckets) used by the "Can I use it" filter.
 - `avPill(name)` renders the dot + label shown under each face on the card back and in the viewer.
@@ -54,21 +54,44 @@ clears itself once everything has been seen. The daily pick is only pinned to th
 filters are at their defaults.
 
 ## Data (inside index.html, between `var AS=` and `var FILTERS=`)
-- 18 entries `E`: id, slug, title, by, yr, img, k, fmt, faces ([name, role]), tags. Derived: `url`, `cardimg`, `key`. `BY` maps key to entry.
+- 34 entries `E`: id, slug, title, by, yr, img, k, fmt, faces ([name, role]), tags, optional `game:false`. Derived: `url`, `cardimg`, `key`, `av`. `BY` maps key to entry.
 - `PAL`: id -> up to 5 hex colors extracted from the real images.
 - Roles only filled in where Fonts In Use states them.
-- Fonts In Use ids: 81396, 80824 (StockmasterCo, img null so it uses the cardshot), 81230, 81059, 81215, 81235, 81232, 81175, 81574, 81614, 74579, 81537, 81688, 81540, 81269, 80215, 80975, 78603.
+- Fonts In Use ids, original 18: 81396, 80824 (StockmasterCo, img null so it uses the cardshot), 81230, 81059, 81215, 81235, 81232, 81175, 81574, 81614, 74579, 81537, 81688, 81540, 81269, 80215, 80975, 78603.
+- Added Nov 2026, chosen for font accessibility: 75978, 79812, 79369, 66723, 70158, 77530, 74985, 44708, 76870, 66549, 70110, 62744, 75942, 80635, 48844, 44856.
+- `game:false` is set on entries with more than 4 credited faces (48844, 44856, 80635, 75942) so the
+  "Which pair?" game only ever asks about a clean two-face pairing. Game pool is 29 of 34.
 - Image strategy: hotlink `https://assets.fontsinuse.com/static/use-media-items/.../upto-700xauto/...` with `referrerpolicy="no-referrer"`. Fallback: `https://cards.fontsinuse.com/cardshot?s=twitter&t=use&url=<entry url>&k=<key>&v=<v>`. A capture-phase `error` listener on document runs the fallback chain, then shows `.nopic` with diagnostics. A capture-phase `load` listener adds `ld`.
 - Palettes were extracted by loading the real images in a browser and running canvas quantization / k-means.
 
 ## Ideas / next steps he may want
-- **More entries — this is the main thing.** 18 is too few: he hit the end and it felt repetitive.
-  Shuffling masks it but does not fix it. fontsinuse.com IS reachable from his machine (verified).
-  When adding, bias hard toward Google Fonts / Adobe Fonts / free faces — he said the expensive
-  retail-only pairings are not inspiring because he can never use them.
-- Fetch real image + palette extraction as a script instead of hand-curated data.
+- **More entries.** 34 now (was 18). The repeat-rate complaint should be much reduced, but more is
+  still better — keep biasing toward Google / Adobe / system faces, since retail-only pairings are
+  not inspiring to him when he can never use them.
+- Roles for 44708, 74985, 62744 and 77530 are all "Role not stated" — those Fonts In Use pages carry
+  no prose describing which face does what. Worth revisiting if FIU adds captions.
 - Verify layout with real images on iPhone Safari; check safe-area insets and the home-screen (standalone) mode.
 - Tweaks to the game (explain WHY a pair works after each answer).
+
+## How the Nov 2026 entries were sourced (repeatable)
+1. `robots.txt` gives ClaudeBot `Crawl-delay: 1` and disallows `/search`; a generic UA gets
+   `Crawl-delay: 10`. Scripts used a generic UA and slept 10s between page fetches.
+2. Fetched `/typefaces/<id>/<slug>` for accessible faces (Futura 4, Gill Sans 45, Proxima Nova 4827,
+   Brandon Grotesque 37, Acumin 40262, Inter 93554, Work Sans 39678, Stymie 4509,
+   ITC American Typewriter 10). Each page's gallery yields ~60 uses with title, year, designers and a
+   `thumb` image.
+3. **The gallery's typeface list is truncated.** The authoritative credit list is on the use page, in
+   `<ul class="fiu-sampleList fiu-metaList fiu-metaList--families">` (read the `alt` of each
+   `img.fiu-sample` / `img.fiu-render`). Scoring off the gallery list alone wrongly made entries look
+   fully accessible — e.g. it hid Druk Wide on 48844 and Megascope on 70110.
+4. The media hash is shared across variants, so a `thumb` URL converts to full size by swapping the
+   variant segment to `upto-700xauto`.
+5. `k` comes from the use page's `og:image` cardshot URL (`&k=...&v=...`).
+6. Formats/tags come from `fiu-metaList--formats` / `--tags`; roles were written by hand from the
+   per-image caption prose (`fiu-content__main` paragraphs).
+7. Palettes: `assets.fontsinuse.com` sends `access-control-allow-origin: *`, so images can be drawn to
+   a canvas with `crossOrigin="anonymous"` and k-means'd (k=6, 14 iters, 150px wide, near-duplicate
+   clusters dropped, top 5 kept by population). No PIL/numpy on this machine.
 
 ## Working notes
 - Keep it a single file and keep the hand-made, non-"AI-y" feel: real designs first, UI chrome minimal.
