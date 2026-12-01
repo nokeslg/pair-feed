@@ -36,10 +36,10 @@ Edit `index.html`, commit, `git push`. Pages rebuilds in under a minute.
 
 ## Font availability (`var AV`, defined just above `var E=`)
 Maps each typeface name to `[bucket, label]` where bucket is `google | adobe | free | retail | custom`.
-Verified Nov 2026 against the live Google Fonts catalogue (`fonts.google.com/metadata/fonts`) and
-by checking slugs on `fonts.adobe.com/fonts/<slug>` — not guessed. Current spread across the 80
-unique faces: **43 retail, 26 Adobe, 4 free/system, 4 custom/historic, 3 Google**. **10 of 34**
-entries have *every* face on Google Fonts, Adobe Fonts or already on the machine.
+Verified Nov–Dec 2026 against the live Google Fonts catalogue (`fonts.google.com/metadata/fonts`)
+and by checking slugs on `fonts.adobe.com/fonts/<slug>` — not guessed. Current spread across the
+112 unique faces: **43 retail, 35 Google, 26 Adobe, 4 free/system, 4 custom/historic**.
+**34 of 58** entries have *every* face on Google Fonts, Adobe Fonts or already on the machine.
 - `avOf(name)` / `avLabel(name)` read it; unmapped names fall back to `retail`.
 - Each entry gets a derived `e.av` (array of buckets) used by the "Can I use it" filter.
 - `avPill(name)` renders the dot + label shown under each face on the card back and in the viewer.
@@ -54,20 +54,26 @@ clears itself once everything has been seen. The daily pick is only pinned to th
 filters are at their defaults.
 
 ## Data (inside index.html, between `var AS=` and `var FILTERS=`)
-- 34 entries `E`: id, slug, title, by, yr, img, k, fmt, faces ([name, role]), tags, optional `game:false`. Derived: `url`, `cardimg`, `key`, `av`. `BY` maps key to entry.
+- 58 entries `E`: id, slug, title, by, yr, img, k, fmt, faces ([name, role]), tags, optional `game:false`. Derived: `url`, `cardimg`, `key`, `av`. `BY` maps key to entry.
 - `PAL`: id -> up to 5 hex colors extracted from the real images.
 - Roles only filled in where Fonts In Use states them.
 - Fonts In Use ids, original 18: 81396, 80824 (StockmasterCo, img null so it uses the cardshot), 81230, 81059, 81215, 81235, 81232, 81175, 81574, 81614, 74579, 81537, 81688, 81540, 81269, 80215, 80975, 78603.
 - Added Nov 2026, chosen for font accessibility: 75978, 79812, 79369, 66723, 70158, 77530, 74985, 44708, 76870, 66549, 70110, 62744, 75942, 80635, 48844, 44856.
-- `game:false` is set on entries with more than 4 credited faces (48844, 44856, 80635, 75942) so the
-  "Which pair?" game only ever asks about a clean two-face pairing. Game pool is 29 of 34.
+- Added Dec 2026, Google-Fonts-weighted: 42801, 68541, 81210, 80631, 67558, 69566, 62337, 79375,
+  61384, 40898, 64040, 66227, 42666, 73707, 45802, 78445, 45387, 72416, 72692, 64697, 74290, 44430,
+  75579, 60367. All 32 new faces they introduced are on Google Fonts.
+- `game:false` is set on entries with more than 4 credited faces (48844, 44856, 80635, 75942, 75579,
+  60367) so the "Which pair?" game only ever asks about a clean two-face pairing. Pool is 51 of 58.
 - Image strategy: hotlink `https://assets.fontsinuse.com/static/use-media-items/.../upto-700xauto/...` with `referrerpolicy="no-referrer"`. Fallback: `https://cards.fontsinuse.com/cardshot?s=twitter&t=use&url=<entry url>&k=<key>&v=<v>`. A capture-phase `error` listener on document runs the fallback chain, then shows `.nopic` with diagnostics. A capture-phase `load` listener adds `ld`.
 - Palettes were extracted by loading the real images in a browser and running canvas quantization / k-means.
 
 ## Ideas / next steps he may want
-- **More entries.** 34 now (was 18). The repeat-rate complaint should be much reduced, but more is
-  still better — keep biasing toward Google / Adobe / system faces, since retail-only pairings are
-  not inspiring to him when he can never use them.
+- **More entries.** 58 now (18 -> 34 -> 58). Keep biasing toward Google / Adobe / system faces.
+  The Dec 2026 pass used a cheap negative pre-filter (drop any candidate whose gallery list already
+  shows a known-retail face) to cut 964 candidates to 40 worth fetching — reuse that, it works.
+- The `tf/` and `uses/` HTML caches in the scratchpad are disposable but save a lot of re-fetching
+  at 10s per page; `tfidx.json` holds 1241 typeface slug -> id mappings mined from pages already
+  fetched, which is how to find new typeface pages without touching `/search`.
 - Roles for 44708, 74985, 62744 and 77530 are all "Role not stated" — those Fonts In Use pages carry
   no prose describing which face does what. Worth revisiting if FIU adds captions.
 - Verify layout with real images on iPhone Safari; check safe-area insets and the home-screen (standalone) mode.
