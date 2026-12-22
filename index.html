@@ -17,14 +17,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 :root{
-  --bg:#F2F1EE;--surface:#FFFFFF;--ink:#141414;--mute:#6B6B66;--line:#DEDCD6;--ac:#E8341F;--acink:#fff;--good:#17803D;--bad:#C2352B;
+  --bg:#F2F1EE;--surface:#FFFFFF;--ink:#141414;--mute:#6B6B66;--line:#DEDCD6;--ac:#E8341F;--acink:#fff;
   --ui:'IBM Plex Sans',system-ui,-apple-system,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--disp:'Anton',Impact,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){--bg:#0E0F10;--surface:#1A1C1D;--ink:#F0F0EC;--mute:#9A9F99;--line:#2C2F30;--ac:#FF5A45;--acink:#150905;--good:#4CC37A;--bad:#FF7A6B;color-scheme:dark}
+  :root:not([data-theme="light"]){--bg:#0E0F10;--surface:#1A1C1D;--ink:#F0F0EC;--mute:#9A9F99;--line:#2C2F30;--ac:#FF5A45;--acink:#150905;color-scheme:dark}
 }
-:root[data-theme="dark"]{--bg:#0E0F10;--surface:#1A1C1D;--ink:#F0F0EC;--mute:#9A9F99;--line:#2C2F30;--ac:#FF5A45;--acink:#150905;--good:#4CC37A;--bad:#FF7A6B;color-scheme:dark}
+:root[data-theme="dark"]{--bg:#0E0F10;--surface:#1A1C1D;--ink:#F0F0EC;--mute:#9A9F99;--line:#2C2F30;--ac:#FF5A45;--acink:#150905;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.45}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -39,7 +39,7 @@ svg{display:block}
 #scroller.snap{scroll-snap-type:y mandatory}
 #scroller.noscroll{overflow:hidden}
 .pad{padding:0 14px 28px}
-.tabs{flex:none;display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs{flex:none;display:grid;grid-template-columns:repeat(2,1fr);background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabs button{border:0;background:transparent;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .tabs button svg{width:22px;height:22px}
 .tabs button[aria-current="page"]{color:var(--ink)}
@@ -60,7 +60,6 @@ svg{display:block}
 .chip.av[aria-pressed="true"] i{box-shadow:0 0 0 2px rgba(255,255,255,.35)}
 .avp{grid-column:2;justify-self:start;display:inline-flex;align-items:center;gap:6px;margin-top:7px;font:500 10px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:#c3c8c3;border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:4px 8px}
 .avp i{width:7px;height:7px;border-radius:50%;flex:none}
-.face2 .avp{grid-column:auto;color:var(--mute);border-color:var(--line);margin-top:6px}
 
 /* swipe cards */
 .slide{height:100%;height:var(--sh,100%);scroll-snap-align:start;scroll-snap-stop:always;padding:4px 12px 12px}
@@ -159,41 +158,6 @@ svg{display:block}
 .btn.ac{background:var(--ac);border-color:var(--ac);color:var(--acink)}
 .rowbar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:14px}
 
-/* play */
-.stat{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 18px}
-.stat div{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
-.stat b{display:block;font:400 30px var(--disp);color:var(--ink);letter-spacing:.02em}
-.modes{display:grid;gap:10px;margin-bottom:24px}
-.mode{display:flex;flex-direction:column;gap:4px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:16px}
-.mode.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.mode .mt{font-weight:600;font-size:18px}
-.mode .ms{font-size:14px;opacity:.8}
-.gstat{display:flex;justify-content:space-between;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:4px 0 12px}
-.gimg{position:relative;border-radius:22px;padding:14px;display:flex;justify-content:center;align-items:center;min-height:220px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
-.gimg img{display:block;max-width:100%;max-height:46vh;width:auto;height:auto;border-radius:10px;box-shadow:0 6px 22px rgba(0,0,0,.2)}
-.gimg .nopic{position:relative;min-height:180px;color:#222}
-.q{font-weight:600;font-size:20px;line-height:1.2;margin:16px 0 12px}
-.opts{display:grid;gap:10px;margin:0 0 14px}
-.opt{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 14px;min-height:60px;display:flex;gap:12px;align-items:center}
-.opt .l{flex:none;font:600 12px var(--mono);background:var(--ink);color:var(--bg);border-radius:6px;padding:4px 8px}
-.opt .t{font:500 14px var(--mono);overflow-wrap:anywhere}
-.opt.good{border:2px solid var(--good)}
-.opt.bad{border:2px solid var(--bad)}
-.opt[disabled]{cursor:default}
-.result{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:16px;margin:0 0 16px}
-.result h3{margin:0 0 4px;font-size:18px}
-.result .by{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-.faces{margin:12px 0 0;display:grid;gap:8px}
-.face2{border-left:3px solid var(--ac);padding:1px 0 1px 10px}
-.face2 b{display:block;font:600 15px var(--mono)}
-.face2 span{display:block;font-size:13px;color:var(--mute)}
-.sw{display:flex;gap:4px;margin:12px 0 0}
-.sw button{flex:1;min-width:0;height:36px;border:1px solid var(--line);border-radius:8px;font:500 10px var(--mono);letter-spacing:.02em;padding:0}
-.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-.tag{font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:4px 7px}
-.racts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.score{font:400 72px/1 var(--disp);margin:8px 0}
-
 /* sheet + toast */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:80;display:none;align-items:flex-end;justify-content:center}
 .scrim.on{display:flex}
@@ -215,7 +179,6 @@ svg{display:block}
   <nav class="tabs" aria-label="Sections">
     <button data-act="tab" data-tab="feed" id="t-feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/></svg>Discover</button>
     <button data-act="tab" data-tab="saved" id="t-saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Saved</button>
-    <button data-act="tab" data-tab="play" id="t-play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play</button>
   </nav>
 </div>
 <div id="viewer" hidden></div>
@@ -344,7 +307,7 @@ var E=[
 {id:81175,slug:'sweet-chilli-campaign-by-blue-dragon',title:'Sweet Chilli campaign by Blue Dragon',by:'Manifest Group',yr:'2024',
  img:AS+'309/308947/upto-700xauto/6b031657/Screenshot%202026-10-29%20at%2013-20-21.png',k:'7fd083a266d9e91f813e4db14a0f7f6c&v=cf25b891',
  fmt:['Advertising','Branding/Identity'],faces:[['Graf Rounded','typeverything. Sets the campaign name'],['Evenfall','My Creative Land. Basis of the existing logo']],tags:['campaigns','slogans','contoured type','type on a curve','primary colors']},
-{id:81574,slug:'maison-saint-gervais-2025-26-and-2026-27-seas',title:'Maison Saint-Gervais, 2025/26 and 2026/27 seasons',by:'Dual Room',yr:'c. 2026',game:false,
+{id:81574,slug:'maison-saint-gervais-2025-26-and-2026-27-seas',title:'Maison Saint-Gervais, 2025/26 and 2026/27 seasons',by:'Dual Room',yr:'c. 2026',
  img:AS+'311/310936/upto-700xauto/6b030b5b/868056915_18639152422056082_2927399735077617815_n.jpeg',k:'562fb7a9d365f7efe776069a8eabc44f&v=e8fe368d',
  fmt:['Branding/Identity','Posters/Flyers'],faces:[['KTF Rublena','Kyiv Type Foundry'],['KTF Tiemann','Kyiv Type Foundry'],['KTF Labyrinth','Kyiv Type Foundry'],['Teletext','Maxitype'],['Selecta','Used with the others'],['MX Claw','Maxitype']],tags:['season posters','performing arts','many typefaces together']},
 {id:81614,slug:'goosebumps-house-of-shivers-book-series-by-r-',title:'Goosebumps House of Shivers book series by R.L. Stine',by:'Maeve Norton, Robert Ball',yr:'c. 2023',
@@ -412,16 +375,16 @@ var E=[
  fmt:['Object/Product'],faces:[['Neue Helvetica','Role not stated'],['Gill Sans','Role not stated'],['China','Role not stated']],tags:['packaging','hardware','contoured type','shadow effects','1990s']},
 {id:75942,slug:'lemon-demon-dinosaurchestra-album-art',title:'Lemon Demon – Dinosaurchestra album art',by:'Neil Cicierega',yr:'2006',
  img:AS+'285/284713/upto-700xauto/69b61e1d/Dinosaurchestra.png',k:'002ef0fdbf6616d6ba6d7511db3f5e7a&v=b17f16ca',
- fmt:['Album Art'],faces:[['Novel Gothic','Band name, light condensed and warped'],['Times New Roman','Role not stated'],['ITC Souvenir','Role not stated'],['Harlow Solid','Role not stated'],['Gill Sans','Role not stated']],tags:['album records','collage','warped type','2000s','distortion'],game:false},
+ fmt:['Album Art'],faces:[['Novel Gothic','Band name, light condensed and warped'],['Times New Roman','Role not stated'],['ITC Souvenir','Role not stated'],['Harlow Solid','Role not stated'],['Gill Sans','Role not stated']],tags:['album records','collage','warped type','2000s','distortion']},
 {id:80635,slug:'the-veldt-institute-by-samuel-m-moss',title:'The Veldt Institute by Samuel M. Moss',by:'Nick Greer',yr:'2025',
  img:AS+'307/306399/upto-700xauto/6ae31526/cover_tvi_spread.jpeg',k:'8a905598a716cb7262e14d80d4648715&v=6dc59eef',
- fmt:['Books'],faces:[['Umbra (Ludlow)','The expressive, stylised note'],['Futura','Clean midcentury sans, after Rudolph de Harak'],['Eurostile','Drawn from 1970s-80s audio equipment labelling'],['Microgramma','Drawn from 1970s-80s audio equipment labelling'],['Bembo Book','Role not stated'],['Optima','Role not stated']],tags:['books','midcentury academic paperbacks','diagrams','science fiction','stylised sans'],game:false},
+ fmt:['Books'],faces:[['Umbra (Ludlow)','The expressive, stylised note'],['Futura','Clean midcentury sans, after Rudolph de Harak'],['Eurostile','Drawn from 1970s-80s audio equipment labelling'],['Microgramma','Drawn from 1970s-80s audio equipment labelling'],['Bembo Book','Role not stated'],['Optima','Role not stated']],tags:['books','midcentury academic paperbacks','diagrams','science fiction','stylised sans']},
 {id:48844,slug:'marina-sena-de-primeira-album-art',title:'Marina Sena – De Primeira album art',by:'Giovanna Cianelli, Marcelo Jarosz',yr:'2021',
  img:AS+'171/170919/upto-700xauto/69b58d78/MARINASENA_CAPA-02.jpeg',k:'7b63031e0b657ab951429324a5bdf1ec&v=4b677132',
- fmt:['Album Art'],faces:[['Druk Wide','One of the two main faces'],['ITC Machine','Accents'],['Neue Haas Grotesk','One of the two main faces'],['ITC American Typewriter','Role not stated'],['Roslindale Text','Role not stated'],['Tip-Top','Role not stated'],['Amelia','Role not stated']],tags:['album records','MPB','back covers','wide type','colored vinyl'],game:false},
+ fmt:['Album Art'],faces:[['Druk Wide','One of the two main faces'],['ITC Machine','Accents'],['Neue Haas Grotesk','One of the two main faces'],['ITC American Typewriter','Role not stated'],['Roslindale Text','Role not stated'],['Tip-Top','Role not stated'],['Amelia','Role not stated']],tags:['album records','MPB','back covers','wide type','colored vinyl']},
 {id:44856,slug:'atari-force-fact-file-commander-martin-champi',title:'Atari Force, Fact File: Commander Martin Champion',by:'Neal Pozner',yr:'1982',
  img:AS+'156/155830/upto-700xauto/69b57f86/factfile.png',k:'4e91b1fe30b822208553f66983230ba1&v=4daabe96',
- fmt:['Booklets/Pamphlets'],faces:[['Stencil (ATF)','"Fact File"'],['ITC American Typewriter','"#1 Commander Martin Champion", Bold'],['Filmotype Veranda','"Atari Force", a filled-in version'],['Data 70','Statistic headers'],['OCR-A','Statistic information'],['MICR','Numbers in the statistics area']],tags:['comics','Atari','outlined type','1980s','technical type'],game:false},
+ fmt:['Booklets/Pamphlets'],faces:[['Stencil (ATF)','"Fact File"'],['ITC American Typewriter','"#1 Commander Martin Champion", Bold'],['Filmotype Veranda','"Atari Force", a filled-in version'],['Data 70','Statistic headers'],['OCR-A','Statistic information'],['MICR','Numbers in the statistics area']],tags:['comics','Atari','outlined type','1980s','technical type']},
 {id:42801,slug:'othernity-reconditioning-our-modern-heritage',title:'Othernity – Reconditioning Our Modern Heritage',by:'Marcell Kazsik',yr:'2021',
  img:AS+'148/147711/upto-700xauto/69b57876/cover_01.jpeg',k:'1722525034b527d1d43f11e9e4bb5fbb&v=36b8d183',
  fmt:['Books','Branding/Identity','Posters/Flyers','Exhibition/Installation'],faces:[['Space Grotesk','Role not stated'],['Space Mono','Role not stated']],tags:['exhibition','architecture','modernism','monospaced','Hungary']},
@@ -490,10 +453,10 @@ var E=[
  fmt:['Posters/Flyers'],faces:[['Stencil (ATF)','"Wanted" poster-style heading'],['Univers','Subheading, Condensed Italic'],['Microgramma','Date and venue numbers, Bold Extended'],['ITC American Typewriter','Date and venue letters']],tags:['concert posters','stencil type','condensed italics','1980s','Hungary']},
 {id:75579,slug:'arc-raiders-video-game',title:'ARC Raiders video game',by:'Embark Studios',yr:'2025',
  img:AS+'283/282951/upto-700xauto/69b61c4b/ArcRaiders_KeyArt_Main_1-1_2160x2160.jpeg',k:'63310eebd2d859d1a17d9fcead7dc561&v=7c948b22',
- fmt:['Software/Apps'],faces:[['ITC Avant Garde Gothic','Logo, Bold, tightened, the second R cut away for the colour stripes'],['Barlow','Body text in game - Light, Regular and Bold'],['Urbanist','Heading type, shared with Prompt'],['Prompt','Heading type, shared with Urbanist'],['JetBrains Mono','Role not stated']],tags:['video games','retro-futurism','logos','body text','monospaced'],game:false},
+ fmt:['Software/Apps'],faces:[['ITC Avant Garde Gothic','Logo, Bold, tightened, the second R cut away for the colour stripes'],['Barlow','Body text in game - Light, Regular and Bold'],['Urbanist','Heading type, shared with Prompt'],['Prompt','Heading type, shared with Urbanist'],['JetBrains Mono','Role not stated']],tags:['video games','retro-futurism','logos','body text','monospaced']},
 {id:60367,slug:'the-collective-spark-igniting-thinking-in-gro',title:'The Collective Spark: Igniting Thinking in Groups, Teams and the Wider World',by:'Sam Corijn',yr:'2022',
  img:AS+'225/224445/upto-700xauto/69b5d649/Boek%20vover.jpeg',k:'1753efceaf42e487df1903eba8e04e2b&v=78ffa837',
- fmt:['Books'],faces:[['Newsreader','Cover, with nested glyphs, a bouncing baseline and alternating line colours'],['Xanh Mono','Role not stated'],['Space Grotesk','Role not stated'],['Space Mono','Role not stated'],['Barlow','Role not stated'],['Spectral','Role not stated'],['Rubik','Role not stated'],['Shrikhand','Role not stated']],tags:['book covers','nested glyphs','bouncing baseline','alternating colors','variable fonts'],game:false}
+ fmt:['Books'],faces:[['Newsreader','Cover, with nested glyphs, a bouncing baseline and alternating line colours'],['Xanh Mono','Role not stated'],['Space Grotesk','Role not stated'],['Space Mono','Role not stated'],['Barlow','Role not stated'],['Spectral','Role not stated'],['Rubik','Role not stated'],['Shrikhand','Role not stated']],tags:['book covers','nested glyphs','bouncing baseline','alternating colors','variable fonts']}
 ];
 E.forEach(function(e){
   e.url='https://fontsinuse.com/uses/'+e.id+'/'+e.slug;
@@ -508,8 +471,6 @@ var BY={};E.forEach(function(e){BY[e.key]=e});
 var FILTERS=['all','Posters/Flyers','Album Art','Books','Branding/Identity','Web','Packaging'];
 
 /* ---------- helpers ---------- */
-function ymd(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function yest(){var d=new Date();d.setDate(d.getDate()-1);return ymd(d)}
 function dayNum(){var d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)}
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function shuffle(arr,rnd){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
@@ -520,8 +481,8 @@ function bgOf(e){return (e.pal&&e.pal[0])||'#d9d7d2'}
 
 /* ---------- storage ---------- */
 var STORE_KEY='pairfeed.real.v1';
-var S={marks:[],boards:[],best:0,right:0,total:0,mode:'swipe',seen:[],daily:{last:'',streak:0,score:0}};
-try{var raw=localStorage.getItem(STORE_KEY);if(raw){var o=JSON.parse(raw);for(var k in o){S[k]=o[k]}}}catch(e){}
+var S={marks:[],boards:[],mode:'swipe',seen:[]};
+try{var raw=localStorage.getItem(STORE_KEY);if(raw){var o=JSON.parse(raw);for(var k in o){if(k in S)S[k]=o[k]}}}catch(e){}
 function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(S))}catch(e){}}
 
 /* ---------- icons ---------- */
@@ -539,8 +500,8 @@ var IC={
 
 /* ---------- state ---------- */
 var view=(location.hash||'#feed').replace('#','');
-if(['feed','saved','play'].indexOf(view)<0)view='feed';
-var feedFilter='all',avFilter='any',savedSeg='marks',G=null,SH=null,delArm=null;
+if(['feed','saved'].indexOf(view)<0)view='feed';
+var feedFilter='all',avFilter='any',savedSeg='marks',SH=null,delArm=null;
 var SEED=(Date.now()^(Math.random()*1e9))>>>0;  /* reshuffles every time the app is opened */
 var sc=function(){return document.getElementById('scroller')};
 function toTop(){sc().scrollTop=0}
@@ -593,14 +554,8 @@ function refreshButtons(k){
     b.setAttribute('aria-pressed',n>0);b.querySelector('.lb').textContent=n?'Board ('+n+')':'Board'});
   [].forEach.call(document.querySelectorAll('.tile[data-key="'+k+'"]'),function(t){t.classList.toggle('saved',on)});
 }
-function swHtml(e){
-  if(!e.pal||!e.pal.length)return '';
-  return '<div class="sw">'+e.pal.map(function(h){return '<button data-act="swatch" data-hex="'+h+'" style="background:'+h+';color:'+fgOn(h)+'" aria-label="Copy '+h+'">'+h.slice(1).toUpperCase()+'</button>'}).join('')+'</div>';
-}
-function tagsHtml(e){return '<div class="tags">'+e.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join('')+'</div>'}
-function avPill(name){var b=avOf(name),m=AVMETA[b];return '<span class="avp av-'+b+'"><i style="background:'+m[1]+'"></i>'+esc(avLabel(name))+'</span>'}
-function facesHtml(e){return '<div class="faces">'+e.faces.map(function(f){return '<div class="face2"><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span>'+avPill(f[0])+'</div>'}).join('')+'</div>'}
 
+function avPill(name){var b=avOf(name),m=AVMETA[b];return '<span class="avp av-'+b+'"><i style="background:'+m[1]+'"></i>'+esc(avLabel(name))+'</span>'}
 /* ---------- the card ---------- */
 function slideHtml(e,badge,idx){
   var bg=bgOf(e),fg=fgOn(bg);
@@ -679,7 +634,7 @@ function viewSaved(){
   h+='<div class="seg" role="group" aria-label="Saved views"><button data-act="seg" data-seg="marks" aria-pressed="'+(savedSeg==='marks')+'">Bookmarks ('+S.marks.length+')</button><button data-act="seg" data-seg="boards" aria-pressed="'+(savedSeg!=='marks')+'">Boards ('+S.boards.length+')</button></div>';
   if(savedSeg==='marks'){
     var ps=S.marks.map(function(k){return BY[k]}).filter(Boolean).reverse();
-    h+=ps.length?gridHtml(ps):'<div class="empty">Nothing saved yet. Tap the bookmark on any design in Discover, or after a round in Play.</div>';
+    h+=ps.length?gridHtml(ps):'<div class="empty">Nothing saved yet. Tap the bookmark on any design in Discover.</div>';
   }else if(savedSeg==='boards'){
     h+='<div class="newrow"><input class="inp" id="nb" placeholder="New board name" maxlength="40" aria-label="New board name"><button class="btn" data-act="newboard">Create</button></div>';
     if(!S.boards.length)h+='<div class="empty">Boards group designs by project, like Band merch or Mono and sans. Create one, then tap Board on the back of any card.</div>';
@@ -697,86 +652,6 @@ function viewSaved(){
   return h;
 }
 
-/* ---------- game ---------- */
-function gameName(e){return e.faces[0][0]+' + '+e.faces[1][0]}
-function gamePool(){return E.filter(function(e){return e.game!==false&&e.faces.length>=2})}
-function makeRound(e){
-  var pool=gamePool().filter(function(x){
-    if(x===e)return false;
-    var a=[e.faces[0][0],e.faces[1][0]],b=[x.faces[0][0],x.faces[1][0]];
-    return a.indexOf(b[0])<0&&a.indexOf(b[1])<0;
-  });
-  var d=pool[Math.floor(Math.random()*pool.length)];
-  return {e:e,right:gameName(e),wrong:gameName(d),flip:Math.random()<.5};
-}
-function startGame(mode){
-  var pool=gamePool();
-  var order=mode==='daily'?shuffle(pool,mulberry(dayNum())).slice(0,5):shuffle(pool,Math.random);
-  G={mode:mode,order:order,i:0,score:0,run:0,picked:null,res:[],done:false,round:makeRound(order[0])};
-  render();toTop();
-}
-function playHome(){
-  var td=S.daily.last===ymd();
-  var acc=S.total?Math.round(100*S.right/S.total)+'%':'-';
-  return header()+'<h2 class="h2">Which pair?</h2><p class="sub">You see a real design with its type hidden. Pick the pair that was actually used, then see the fonts and colors behind it.</p>'+
-   '<div class="stat"><div><b>'+S.daily.streak+'</b>Day streak</div><div><b>'+S.best+'</b>Best run</div><div><b>'+acc+'</b>Accuracy</div>'+(td?'<div><b>'+S.daily.score+'/5</b>Today</div>':'')+'</div>'+
-   '<div class="modes"><button class="mode primary" data-act="playdaily"><span class="mt">'+(td?'Replay today\'s 5':'Daily 5')+'</span><span class="ms">'+(td?'Streak already counted today.':'Five designs, the same for everyone today. Keeps your streak.')+'</span></button>'+
-   '<button class="mode" data-act="playendless"><span class="mt">Endless</span><span class="ms">Random designs until you stop. Tracks your best run.</span></button></div>'+
-   '<p class="sub">Tip: look at shape first. Mono or proportional? Serif or sans? All caps? The notes after each round point at what to notice.</p>';
-}
-function playRound(){
-  var r=G.round,e=r.e;
-  var A=r.flip?r.wrong:r.right,B=r.flip?r.right:r.wrong;
-  var total=G.mode==='daily'?'/5':'';
-  var h=header()+'<div class="gstat"><span>Round '+(G.i+1)+total+'</span><span>Score '+G.score+'</span><span>Run '+G.run+'</span></div>'+
-   '<div class="gimg" style="background:'+bgOf(e)+'">'+imgTag(e,'',0)+NOPIC+'</div>'+
-   '<p class="q">Which pair is on this?</p><div class="opts">';
-  [['a',A],['b',B]].forEach(function(o){
-    var cls='opt',dis='';
-    if(G.picked){dis=' disabled';if(o[1]===r.right)cls+=' good';else if(G.picked===o[0])cls+=' bad'}
-    h+='<button class="'+cls+'" data-act="pick" data-side="'+o[0]+'"'+dis+'><span class="l">'+o[0].toUpperCase()+'</span><span class="t">'+esc(o[1])+'</span></button>';
-  });
-  h+='</div>';
-  if(G.picked){
-    var ok=(G.picked==='a'?A:B)===r.right;
-    var last=G.mode==='daily'&&G.i>=4;
-    h+='<div class="result"><h3>'+(ok?'Right.':'Not this time.')+' '+esc(e.title)+'</h3><div class="by">'+esc(e.by)+' · '+esc(e.yr)+'</div>'+facesHtml(e)+swHtml(e)+tagsHtml(e)+
-     '<div class="racts"><button class="btn ac" data-act="next">'+(last?'See score':'Next')+'</button>'+markBtn(e,'ab')+
-     '<a class="abtn" href="'+esc(e.url)+'" target="_blank" rel="noopener">'+IC.out+'Entry</a>'+
-     (G.mode==='endless'?'<button class="btn ghost" data-act="finish">Stop</button>':'')+'</div></div>';
-  }
-  return h;
-}
-function playSummary(){
-  var n=G.res.length;
-  var h=header()+'<h2 class="h2">'+(G.mode==='daily'?'Daily 5 done':'Run over')+'</h2><div class="score">'+G.score+'/'+n+'</div>';
-  h+='<div class="stat">'+(G.mode==='daily'?'<div><b>'+S.daily.streak+'</b>Day streak</div>':'<div><b>'+S.best+'</b>Best run</div>')+'</div>';
-  h+='<div class="modes"><button class="mode primary" data-act="playendless"><span class="mt">Play endless</span></button><button class="mode" data-act="playhome"><span class="mt">Back</span></button></div>';
-  return h;
-}
-function viewPlay(){return !G?playHome():G.done?playSummary():playRound()}
-
-function pick(side){
-  if(G.picked)return;
-  var r=G.round;var A=r.flip?r.wrong:r.right;
-  var ok=(side==='a'?A:(r.flip?r.right:r.wrong))===r.right;
-  G.picked=side;S.total++;
-  if(ok){S.right++;G.score++;G.run++;if(G.run>S.best)S.best=G.run}else G.run=0;
-  G.res.push(ok);save();var y=sc().scrollTop;render();sc().scrollTop=y;
-  var res=document.querySelector('.result');if(res)res.scrollIntoView({block:'nearest',behavior:'smooth'});
-}
-function nextRound(){
-  if(G.mode==='daily'&&G.i>=4){finishGame();return}
-  G.i++;
-  if(G.i>=G.order.length)G.order=G.order.concat(shuffle(gamePool(),Math.random));
-  G.picked=null;G.round=makeRound(G.order[G.i]);render();toTop();
-}
-function finishGame(){
-  G.done=true;
-  if(G.mode==='daily'&&S.daily.last!==ymd()){S.daily.streak=(S.daily.last===yest()?S.daily.streak+1:1);S.daily.last=ymd();S.daily.score=G.score}
-  save();render();toTop();
-}
-
 /* ---------- render ---------- */
 function render(){
   var tb=document.getElementById('topbar'),s=sc(),snap=false,html='';
@@ -788,11 +663,11 @@ function render(){
     else{snap=true;html=f.list.map(function(e,i){return slideHtml(e,e===f.daily,i)}).join('')}
   }else{
     tb.hidden=true;tb.innerHTML='';
-    html='<div class="pad">'+(view==='saved'?viewSaved():viewPlay())+'</div>';
+    html='<div class="pad">'+viewSaved()+'</div>';
   }
   s.innerHTML=html;s.classList.toggle('snap',snap);
   fit();watchSeen();
-  ['feed','saved','play'].forEach(function(t){var b=document.getElementById('t-'+t);if(t===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  ['feed','saved'].forEach(function(t){var b=document.getElementById('t-'+t);if(t===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
 }
 function setView(v){view=v;try{if(location.hash!=='#'+v)location.hash=v}catch(e){}render();toTop()}
 var toastT;
@@ -857,12 +732,6 @@ document.addEventListener('click',function(ev){
   }
   else if(a==='sheetnew'){var b3=createBoard(document.getElementById('sb').value);if(b3){b3.keys.push(SH.key);save();renderSheet();toast('Added to '+b3.name)}}
   else if(a==='sheetclose')closeSheet();
-  else if(a==='playdaily')startGame('daily');
-  else if(a==='playendless')startGame('endless');
-  else if(a==='playhome'){G=null;render();toTop()}
-  else if(a==='pick')pick(t.getAttribute('data-side'));
-  else if(a==='next')nextRound();
-  else if(a==='finish')finishGame();
 });
 document.addEventListener('keydown',function(ev){
   var t=ev.target;
@@ -875,7 +744,8 @@ document.addEventListener('keydown',function(ev){
 });
 window.addEventListener('hashchange',function(){
   var v=(location.hash||'#feed').replace('#','');
-  if(['feed','saved','play'].indexOf(v)>=0&&v!==view){view=v;render()}
+  if(['feed','saved'].indexOf(v)<0)v='feed';
+  if(v!==view)setView(v);
 });
 window.addEventListener('resize',fit);
 render();

@@ -8,7 +8,9 @@ A phone-bookmarkable, single-file web app (`index.html`, vanilla HTML/CSS/JS, no
 ## What he asked for (in his words, condensed)
 - Real examples from fontsinuse.com, NOT Claude-made mockups (those look "AI-y"). He wants to see actual posters, designs, brands and sites that use the fonts, plus their colors.
 - Bookmark and save to boards.
-- A this-or-that game that teaches pairing (he often doesn't know how to pair fonts).
+- ~~A this-or-that game that teaches pairing.~~ Built, then **removed Dec 2026** at his request:
+  "I don't really care for the game, the actual feed is much more important." Don't rebuild it
+  unless he asks.
 - Clean card-style single-swipe UI (Tinder / Uber / Airbnb feel, closer to Pinterest), NOT an editorial post scroll.
 - Tap to flip a card to reveal fonts and colors.
 - Larger cards on mobile (vertical).
@@ -25,14 +27,16 @@ A phone-bookmarkable, single-file web app (`index.html`, vanilla HTML/CSS/JS, no
 Edit `index.html`, commit, `git push`. Pages rebuilds in under a minute.
 
 ## Architecture
-- State in localStorage, key `pairfeed.real.v1`: marks, boards, best, right, total, mode, daily.
+- State in localStorage, key `pairfeed.real.v1`: marks, boards, mode, seen. The load merge ignores
+  keys the app no longer defines, so retired keys drop out of storage on the next save.
 - Layout: `#shell` fixed flex column: `#topbar` (swipe/grid mode icons + filter chips: all, Posters/Flyers, Album Art, Books, Branding/Identity, Web, Packaging), `#scroller` (overflow-y auto, scroll-snap-type y mandatory in swipe mode), bottom tab bar. `--sh` is set from `scroller.clientHeight` per slide.
 - Card: 3D flip (`.card.flip .inner{transform:rotateY(180deg)}`). Front: the real design image on `palette[0]` background with `fgOn()` luminance-based text color and `--rb` button bg (rgba(0,0,0,.1) on light, rgba(255,255,255,.22) on dark). Back: dark scrollable face with fonts (name + role) and color swatches.
 - Grid mode: CSS columns, `.tile` gets class `ld` on image load (avoids empty bands). Titles are 2-line clamped, footer 92px.
 - Viewer = overlay. Boards = bottom sheet. Saved view = `viewSaved`.
-- Game "Which pair?": Daily 5 (seeded by day number) and Endless. Entries with `game:false` are excluded (81574 has many faces).
 - Dark mode supported.
-- Functions to know: `slideHtml`, `tileHtml`, `gridHtml`, `viewSaved`, `render`, click delegation, game functions.
+- Functions to know: `slideHtml`, `tileHtml`, `gridHtml`, `viewSaved`, `render`, click delegation.
+- Two tabs only: Discover and Saved. An unrecognised hash falls back to the feed, so an old `#play`
+  bookmark still opens.
 
 ## Font availability (`var AV`, defined just above `var E=`)
 Maps each typeface name to `[bucket, label]` where bucket is `google | adobe | free | retail | custom`.
@@ -54,7 +58,7 @@ clears itself once everything has been seen. The daily pick is only pinned to th
 filters are at their defaults.
 
 ## Data (inside index.html, between `var AS=` and `var FILTERS=`)
-- 58 entries `E`: id, slug, title, by, yr, img, k, fmt, faces ([name, role]), tags, optional `game:false`. Derived: `url`, `cardimg`, `key`, `av`. `BY` maps key to entry.
+- 58 entries `E`: id, slug, title, by, yr, img, k, fmt, faces ([name, role]), tags. Derived: `url`, `cardimg`, `key`, `av`. `BY` maps key to entry.
 - `PAL`: id -> up to 5 hex colors extracted from the real images.
 - Roles only filled in where Fonts In Use states them.
 - Fonts In Use ids, original 18: 81396, 80824 (StockmasterCo, img null so it uses the cardshot), 81230, 81059, 81215, 81235, 81232, 81175, 81574, 81614, 74579, 81537, 81688, 81540, 81269, 80215, 80975, 78603.
@@ -62,8 +66,6 @@ filters are at their defaults.
 - Added Dec 2026, Google-Fonts-weighted: 42801, 68541, 81210, 80631, 67558, 69566, 62337, 79375,
   61384, 40898, 64040, 66227, 42666, 73707, 45802, 78445, 45387, 72416, 72692, 64697, 74290, 44430,
   75579, 60367. All 32 new faces they introduced are on Google Fonts.
-- `game:false` is set on entries with more than 4 credited faces (48844, 44856, 80635, 75942, 75579,
-  60367) so the "Which pair?" game only ever asks about a clean two-face pairing. Pool is 51 of 58.
 - Image strategy: hotlink `https://assets.fontsinuse.com/static/use-media-items/.../upto-700xauto/...` with `referrerpolicy="no-referrer"`. Fallback: `https://cards.fontsinuse.com/cardshot?s=twitter&t=use&url=<entry url>&k=<key>&v=<v>`. A capture-phase `error` listener on document runs the fallback chain, then shows `.nopic` with diagnostics. A capture-phase `load` listener adds `ld`.
 - Palettes were extracted by loading the real images in a browser and running canvas quantization / k-means.
 
@@ -77,7 +79,6 @@ filters are at their defaults.
 - Roles for 44708, 74985, 62744 and 77530 are all "Role not stated" — those Fonts In Use pages carry
   no prose describing which face does what. Worth revisiting if FIU adds captions.
 - Verify layout with real images on iPhone Safari; check safe-area insets and the home-screen (standalone) mode.
-- Tweaks to the game (explain WHY a pair works after each answer).
 
 ## How the Nov 2026 entries were sourced (repeatable)
 1. `robots.txt` gives ClaudeBot `Crawl-delay: 1` and disallows `/search`; a generic UA gets
